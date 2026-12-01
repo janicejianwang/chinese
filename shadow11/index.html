@@ -8333,5 +8333,7 @@ go();addEventListener('hashchange',function(){setTimeout(go,0)});
 function nav(){if(document.querySelector('.shsolonav'))return;var h=document.querySelector('header.top');if(!h)return;var d=document.createElement('div');d.className='shsolonav';
  d.innerHTML='<span class="lbl">选课：</span>'+[10,11,12].map(function(k){return '<a href="/shadow'+k+'/"'+(k===N?' aria-current="page"':'')+'>第'+['十','十一','十二'][k-10]+'课</a>'}).join('')+'<a href="/">← 回到网站首页</a>';
  h.appendChild(d);document.title='影子跟读 · 王老师的趣味课堂'}
-if(document.readyState!=='loading')nav();else document.addEventListener('DOMContentLoaded',nav);setTimeout(nav,800)})();
+if(document.readyState!=='loading')nav();else document.addEventListener('DOMContentLoaded',nav);setTimeout(nav,800);
+/* 整篇只有一个人说（比如日记）就不写说话人 */function tags(){var L=document.querySelectorAll('#shList .sh .t .tag'),u={};L.forEach(function(t){u[t.textContent]=1});var one=Object.keys(u).length<=1;L.forEach(function(t){t.style.display=one?'none':''})}
+function watch(){var l=document.getElementById('shList');if(!l)return setTimeout(watch,300);tags();new MutationObserver(tags).observe(l,{childList:true})}watch()})();
 </script></body></html>
