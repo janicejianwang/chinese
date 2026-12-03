@@ -8399,12 +8399,12 @@ async function score(i,ar){const l=LINES[i],d=shEls[i],box=d.querySelector('.prr
     if(!fb.length)fb.push(brk.length?'停顿的位置很好，在标点处停、意群里连着读。':'整句连着读，很流畅！');
     G=r1(Math.max(1,G))}
   const parts=[M,P,T,G].filter(x=>x!=null),O=parts.length?r1(parts.reduce((a,b)=>a+b,0)/parts.length):null;
-  const cell=(name,cn,v)=>`<div class="scc"><div class="scv">${v==null?'—':v.toFixed(1)}</div><div class="scn">${name}<br><small>${cn}</small></div></div>`;
+  const v=x=>x==null?'—':x.toFixed(1);
   let card=box.querySelector('.shsc');if(!card){card=document.createElement('div');card.className='shsc';box.appendChild(card)}
-  card.innerHTML=`<div class="scgrid">${cell('Overall','总分',O)}${cell('Pronunciation','发音',P)}${cell('Tone','声调',T)}${cell('Match Text','文字吻合',M)}${cell('Thought Group','意群停顿',G)}</div>`+
-    `<div class="scfb"><b>Thought Group Feedback：</b>${fb.length?fb.map(esc).join(' '):'（这次没能分析录音的停顿）'}</div>`+
-    (M==null?`<div class="status">发音、声调、文字吻合要用 Chrome 或 Safari 的语音识别才能打分。</div>`:'')+`<div class="status" style="font-size:12px">满分 5 分 · 电脑自动评的参考分</div>`}
-const st=document.createElement('style');st.textContent='.shsc{margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}.scgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.scc{background:var(--surface-2,#F1F5F2);border-radius:10px;padding:6px 2px}.scc:first-child{background:#FFF3D6}.scv{font-size:24px;font-weight:800}.scn{font-size:12px;line-height:1.25;color:var(--muted,#556)}.scfb{margin-top:8px;font-size:15px}@media (max-width:520px){.scgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.scv{font-size:20px}}';document.head.appendChild(st);
+  card.innerHTML=`<ul class="sclist"><li class="scall"><b>Overall:</b> ${v(O)}</li><li><b>Pronunciation:</b> ${v(P)}</li><li><b>Tone:</b> ${v(T)}</li><li><b>Match Text:</b> ${v(M)}</li><li><b>Thought Group:</b> ${v(G)}</li>`+
+    `<li><b>Thought Group Feedback：</b>${fb.length?fb.map(esc).join(' '):'（这次没能分析录音的停顿）'}</li></ul>`+
+    (M==null?`<div class="status">Pronunciation、Tone、Match Text 要用 Chrome 或 Safari 的语音识别才能打分。</div>`:'')+`<div class="status" style="font-size:12px">满分 5 分 · 电脑自动评的参考分</div>`}
+const st=document.createElement('style');st.textContent='.shsc{margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}.sclist{margin:0;padding-left:22px;font-size:16px;line-height:1.7}.sclist .scall{font-size:18px}';document.head.appendChild(st);
 })();
 </script>
 </body></html>
