@@ -23,5 +23,6 @@ if ",act:'story',ex:1}" not in s:
     assert s.count(d2)==1
     s=s.replace(d2,d2+"(x.ex?CNYHIST:'')+")
     s=s.replace("<h4 style=\"margin-top:16px\">🦁 年兽的故事</h4>","<h4 style=\"margin-top:16px\">🦁 年兽的故事（民间传说）</h4>")
+s=s.replace("p:['春节是中国的农历新年。','春节一般在公历的一月或二月。','春节的意思是告别旧的一年，迎接新的一年。','春节是家人团圆、迎接新年的重要节日。'],","p:[],")
 i=s.rfind('</body>');s=s[:i]+'<script id="cnyCalJs">\n'+js+'</script>\n'+s[i:]
 open(f,'w',encoding='utf-8').write(s);print('ok')
