@@ -29,7 +29,7 @@ window.cnyCal=function(A){if(!A)return;const Y=pickYear(),L=lunarYear(Y),c=cnyOf
     for(let d=1;d<=nd;d++,doy++){const [lmv,ld]=L[doy];const lab=ld===1?(lmv<0?'闰'+MN[-lmv]:MN[lmv]):DN(ld),wd=(first+d-1)%7;
       h+=`<button type="button" class="ccc${wd%6?'':' we'}${ld===1?' m1':''}${doy===tdoy?' today':''}" data-i="${doy}" aria-label="${m+1}月${d}日，农历${(lmv<0?'闰'+MN[-lmv]:MN[lmv])}${DN(ld)}"><b>${d}</b><small>${lab}</small></button>`}
     h+='</div></div>'}
-  A.innerHTML=h+'</div>';
+  A.innerHTML=h+'</div><div class="cnyzod"></div>';try{window.cnyZod(A.querySelector('.cnyzod'))}catch(e){}
   const msg=A.querySelector('#ccMsg'),Q=`${Y}年的春节是哪一天？`;A.querySelector('#ccSay').onclick=()=>say('春节是农历的正月初一。找一找，'+Q);
   A.querySelectorAll('.ccc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,dt=new Date(Y,0,1+i,12),[lmv,ld]=L[i],ln=(lmv<0?'闰'+MN[-lmv]:MN[lmv])+DN(ld),gd=`${dt.getMonth()+1}月${dt.getDate()}日`;
     if(i===cdoy){A.querySelectorAll('.ccc.no').forEach(x=>x.classList.remove('no'));b.classList.add('yes');
@@ -41,6 +41,23 @@ window.cnyCal=function(A){if(!A)return;const Y=pickYear(),L=lunarYear(Y),c=cnyOf
     if(wrong>=4)t+='提示：春节在一月或者二月，找写着「正月」的那一天。';else if(wrong>=2)t+='提示：春节一般在公历的一月或二月。';else t+='再找找！';
     msg.className='ccmsg no';msg.textContent=t;say(t);
     if(wrong>=4)A.querySelectorAll('.ccm').forEach(x=>x.classList.toggle('dim',+x.dataset.m>1))})};
+
+/* 查生肖：按那一年春节的日子算（1930–2045） */
+const CNYD='2947362544342341304938264535244332214028473626443323423048382745352443322039294736264533224130483727463524433250392847362645342240304937274635234231213928483725443322403049382746352442312140284736254333224130493827453423423121402947';
+function cnyDay(Y){if(Y<1930||Y>2045)return null;const v=+CNYD.substr((Y-1930)*2,2);return v<31?[1,v+1]:[2,v-30]}
+window.cnyZod=function(A){if(!A)return;const say=t=>{try{speak(t)}catch(e){}};const y0=new Date().getFullYear();
+  A.innerHTML=`<h4 style="margin-top:16px">🐲 查一查你的生肖</h4><div class="row" style="flex-wrap:wrap;gap:8px"><label>我出生于 <input id="czY" type="number" min="1930" max="2045" placeholder="2016" style="width:90px;font:inherit;font-size:18px;padding:4px 8px;border-radius:8px;border:2px solid var(--line)"> 年</label>
+    <label><select id="czM" style="font:inherit;font-size:17px;padding:4px;border-radius:8px;border:2px solid var(--line)"><option value="">几</option>${[...Array(12)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select> 月</label>
+    <label><select id="czD" style="font:inherit;font-size:17px;padding:4px;border-radius:8px;border:2px solid var(--line)"><option value="">几</option>${[...Array(31)].map((_,i)=>`<option>${i+1}</option>`).join('')}</select> 日</label>
+    <button class="btn primary" type="button" id="czGo">看看我的生肖</button></div>
+    <div class="cnysay" id="czS">十二生肖：${ZOD.map(z=>z[1]+z[0]).join(' ')}<br><small>生肖是按<b>农历</b>算的：春节以前出生的，属前一年的生肖。</small></div>`;
+  A.querySelector('#czGo').onclick=()=>{const y=parseInt(A.querySelector('#czY').value),m=+A.querySelector('#czM').value,d=+A.querySelector('#czD').value,S=A.querySelector('#czS');
+    if(!y||y<1900||y>y0+20){A.querySelector('#czY').focus();return}
+    const c=cnyDay(y);let zy=y,note='';
+    if(c&&m&&d){if(m<c[0]||(m===c[0]&&d<c[1])){zy=y-1;note=`${y}年的春节是${c[0]}月${c[1]}日，你在春节以前出生，所以属${ZOD[((zy-2020)%12+12)%12][0]}。`}else note=`${y}年的春节是${c[0]}月${c[1]}日，`+(m===c[0]&&d===c[1]?'你正好在春节那天出生！':'你在春节以后出生。')}
+    else if(c&&(!m||m<=2))note=`${y}年的春节是${c[0]}月${c[1]}日。如果你在这天以前出生，生肖是前一个：${ZOD[((y-1-2020)%12+12)%12][0]}。选上月和日，可以算得更准。`;
+    const z=ZOD[((zy-2020)%12+12)%12],t=`我的生肖是${z[0]}。我出生于${y}年。`;
+    S.innerHTML=`<span style="font-size:48px">${z[1]}</span> <b style="font-size:20px">${t}</b>${note?'<br><small>'+note+'</small>':''}`;say(t)}};
 const st=document.createElement('style');st.textContent=`
 .ccgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
 .ccm{border:1.5px solid var(--line);border-radius:14px;padding:8px;background:var(--surface);transition:opacity .3s}.ccm.dim{opacity:.35}
