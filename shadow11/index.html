@@ -2199,7 +2199,7 @@ function playSeg(a,b,fallback){return new Promise(res=>{stopBook();if(TTS)speech
   const go=()=>{iv=setInterval(()=>{if((seeked&&book.currentTime>=b)||book.ended)fin()},40)};
   if(p&&p.then)p.then(go).catch(fail);else go()})}
 /* 听读课文：读到哪个字，哪个字亮起来（课本录音按每个字的开始时间；电脑配音按朗读进度） */
-const CT_ALL={"10":{"1":[[4.28,4.51,4.74,4.97,5.37,5.8,6.03,6.26,6.61,8.29,8.62,8.89,9.39,9.73,10.1,10.4,10.77,11.11],[12.84,14.03,14.33,14.71,15.13,15.49,15.85,16.28],[18.0,18.3,18.66,19.65,20.04,20.29,20.6,20.85,21.36,21.64,22.0,22.25,23.0,23.22,23.51,23.84,24.17,24.53,24.87,26.28,26.62,27.1,27.44,28.6,28.88,29.16,30.44,30.72,31.0,31.39,31.67,31.95,32.37,32.66],[34.3,34.58,34.88,35.21,35.53,35.95,36.28,36.98,37.35,37.62],[39.24,39.63,39.97,40.36,40.6,40.87],[42.23,42.7,43.77,44.25,45.2,45.45,45.79,46.15,46.55],[48.22,48.45,48.68,49.03,49.26,49.49,49.84,50.2,51.79,52.07,52.46,52.82,53.19,53.48,53.73,54.07],[55.89,57.11,57.46,57.75,58.15,58.44,58.74,59.08,59.47,59.81,60.13,60.69,61.12],[62.93,63.24,63.54,64.55,64.97,65.29,65.56,65.83,66.47,66.77,67.16,67.43,67.7,67.97,68.34]],"2":[[3.97,4.21,4.46,4.7,5.13,5.37,5.65,6.01,6.26,6.54,6.92,7.32,7.58],[9.46,9.7,9.95,10.19,10.46,11.14,11.38,11.64,11.88,12.2,12.44,14.44,14.76,15.66,15.93,16.84,17.07,17.3,17.63,17.86],[20.09,20.44,20.73,21.01,21.3,21.64,21.93],[23.8,24.02,24.24,24.55,24.83,25.05,25.32,25.6,26.84,27.11,28.35,29.32,29.66,29.91,30.24],[31.73,31.95,32.17,32.39,32.69,32.91,33.17],[34.93,35.19,35.45,36.02,36.31,36.57,36.83,37.18,37.77,38.03,38.29,38.55,38.88],[41.06,41.26,41.47,41.67,41.92,42.12,42.33],[44.46,44.75,45.04,45.33,45.63,45.92],[47.76,47.85,47.95,48.04,48.13,48.23,48.32,48.41,48.59,49.13,50.33],[53.38,55.0,55.24,55.49,56.02,56.31,56.62,56.96,57.2,57.45,58.72,58.96,59.2,59.82,60.06,60.39,60.7,60.94,61.19,61.47]]},"11":{"1":[[2.6,2.84,3.09,3.33,3.57,3.82,4.12,5.43,5.67,5.92,6.32,6.56,7.0],[9.28,10.13,11.05,12.67,12.78,12.89,13.0,13.11,13.5,13.64,13.85,13.99,14.24,14.39],[16.2,16.46,16.73,17.1,17.36,17.63,18.0,18.26,19.16,19.43,19.69,19.95,20.28],[21.99,22.24,22.48,23.08,23.33,23.58,23.82,24.47,24.69,24.93,25.27,26.22,26.42,26.62,26.82,27.3,27.5,27.76,27.96,28.22,28.42],[29.57,29.78,29.99,30.57,30.82,31.03,31.54,31.79,32.01,32.22,32.5,32.71,32.97,33.27],[35.03,35.28,35.53,35.84,36.19,37.24,37.5,37.75,38.11,38.36,38.61],[40.17,40.41,40.69,40.93,41.4,41.65,41.92,42.26,43.47,43.72,43.92,44.37,45.05,45.24,45.54,46.31,46.55,46.76,47.52,47.72,47.99,48.44],[50.28,50.55,50.81,51.11,51.38,51.68,51.94,52.21],[54.33,54.68,55.12,56.07,56.35,56.57,57.42,57.66,57.97,58.62,58.92,59.16]],"2":[[3.83,4.11,4.35,4.58,5.36,5.6,5.83,6.11,6.39,6.68,6.94,7.27],[9.2,9.48,9.77,10.05,11.7,11.93,12.17,12.53,12.79,13.17,13.57,13.93,14.26,14.53,14.82,15.06,15.89,16.23,16.51,16.84],[18.39,18.59,18.86,19.18,20.0,20.27,20.63,20.82,21.91,22.24,22.56,22.81,23.05],[25.36,25.62,25.95,26.21,26.75,27.01,27.27,27.57],[29.31,29.56,29.99,30.24,30.57,31.07,31.33,31.58,31.93,32.37,33.65,33.9,34.27,34.53,35.28,35.53,35.84,36.33],[38.32,38.54,38.76,39.08,39.88,40.1,40.35,40.57,40.8,41.2],[42.65,42.9,43.15,43.58,43.99,45.16,45.43,45.65,46.0]]},"12":{"1":[[4.47,5.16,7.1,9.31,9.35,9.4,9.44,9.49,9.53,9.58],[10.58],[11.98,12.45,14.2,14.69,15.36,17.09,17.2,17.25,17.3,17.36,17.41],[18.58,19.12,21.11,21.19,21.27,21.35,21.52,21.6],[22.83,23.61,25.58,25.73,25.89,26.04,26.34,27.7,27.94,28.29,29.81,29.87,29.94,30.14,30.21,30.28,30.34,30.41],[30.97,33.51,33.54,33.58,33.61,33.64,33.67,33.71,35.02,35.27,35.56,35.96,36.26,36.6,37.52,37.82,38.18,38.42,38.88,40.12,40.33,40.48,40.72,40.92,41.08,41.27],[42.42,42.67,42.93,43.23,43.81,44.14,45.79,46.05],[47.03,47.7],[50.09,50.32,51.5,51.83,52.43,52.72,53.13],[54.67,54.98,56.33,56.73,57.06,57.42,57.74,58.82,59.13,60.11,60.38,61.56,61.68,61.81,61.93,62.06],[62.6,62.95,64.69,65.09,65.5]],"2":[[3.91,4.17,4.44,4.7,4.97,5.23,6.65,6.98,7.85],[10.66,10.89,11.11,11.46,11.68,11.91,12.8,13.13,13.78,14.01,14.29,14.54,14.77,14.99,15.37,15.59,15.9,16.12],[18.81,19.1,19.33,19.57,19.87,20.16,20.43,21.16,21.4,21.63,21.87,22.14,22.44],[24.52,24.76,25.03,25.38,25.7,26.22,27.79,28.03,28.44,28.67,29.01,29.42,31.2,31.52,31.8,32.09,32.66],[34.52,34.76,35.08,35.42,35.72,36.05,36.67,37.06,38.9,39.19,39.42,39.64,39.91,40.14,40.36,40.59],[43.02,43.23,43.43,43.64,43.85,44.05,44.57,44.78,45.02,45.36,47.4,47.6,47.92,48.11,48.34,48.62,48.89,49.09,49.36,49.56],[51.46,51.72,53.02,53.23,53.45,53.66,53.87,54.17,54.63,55.02,56.65,56.98,57.23,57.49]]}};const CTL=(location.pathname.match(/lesson(\d+)/)||[0,'10'])[1];
+const CT_ALL={"10":{"1":[[4.28,4.51,4.74,4.97,5.37,5.8,6.03,6.26,6.61,8.29,8.62,8.89,9.39,9.73,10.1,10.4,10.77,11.11],[12.84,14.03,14.33,14.71,15.13,15.49,15.85,16.28],[18.0,18.3,18.66,19.65,20.04,20.29,20.6,20.85,21.36,21.64,22.0,22.25,23.0,23.22,23.51,23.84,24.17,24.53,24.87,26.28,26.62,27.1,27.44,28.6,28.88,29.16,30.44,30.72,31.0,31.39,31.67,31.95,32.37,32.66],[34.3,34.58,34.88,35.21,35.53,35.95,36.28,36.98,37.35,37.62],[39.24,39.63,39.97,40.36,40.6,40.87],[42.23,42.7,43.77,44.25,45.2,45.45,45.79,46.15,46.55],[48.22,48.45,48.68,49.03,49.26,49.49,49.84,50.2,51.79,52.07,52.46,52.82,53.19,53.48,53.73,54.07],[55.89,57.11,57.46,57.75,58.15,58.44,58.74,59.08,59.47,59.81,60.13,60.69,61.12],[62.93,63.24,63.54,64.55,64.97,65.29,65.56,65.83,66.47,66.77,67.16,67.43,67.7,67.97,68.34]],"2":[[3.97,4.21,4.46,4.7,5.13,5.37,5.65,6.01,6.26,6.54,6.92,7.32,7.58],[9.46,9.7,9.95,10.19,10.46,11.14,11.38,11.64,11.88,12.2,12.44,14.44,14.76,15.66,15.93,16.84,17.07,17.3,17.63,17.86],[20.09,20.44,20.73,21.01,21.3,21.64,21.93],[23.8,24.02,24.24,24.55,24.83,25.05,25.32,25.6,26.84,27.11,28.35,29.32,29.66,29.91,30.24],[31.73,31.95,32.17,32.39,32.69,32.91,33.17],[34.93,35.19,35.45,36.02,36.31,36.57,36.83,37.18,37.77,38.03,38.29,38.55,38.88],[41.06,41.26,41.47,41.67,41.92,42.12,42.33],[44.46,44.75,45.04,45.33,45.63,45.92],[47.76,47.85,47.95,48.04,48.13,48.23,48.32,48.41,48.59,49.13,50.33],[53.38,55.0,55.24,55.49,56.02,56.31,56.62,56.96,57.2,57.45,58.72,58.96,59.2,59.82,60.06,60.39,60.7,60.94,61.19,61.47]]},"11":{"1":[[2.6,2.84,3.09,3.33,3.57,3.82,4.12,5.43,5.67,5.92,6.32,6.56,7.0],[9.28,10.13,11.05,12.67,12.78,12.89,13.0,13.11,13.5,13.64,13.85,13.99,14.24,14.39],[16.2,16.46,16.73,17.1,17.36,17.63,18.0,18.26,19.16,19.43,19.69,19.95,20.28],[21.99,22.24,22.48,23.08,23.33,23.58,23.82,24.47,24.69,24.93,25.27,26.22,26.42,26.62,26.82,27.3,27.5,27.76,27.96,28.22,28.42],[29.57,29.78,29.99,30.57,30.82,31.03,31.54,31.79,32.01,32.22,32.5,32.71,32.97,33.27],[35.03,35.28,35.53,35.84,36.19,37.24,37.5,37.75,38.11,38.36,38.61],[40.17,40.41,40.69,40.93,41.4,41.65,41.92,42.26,43.47,43.72,43.92,44.37,45.05,45.24,45.54,46.31,46.55,46.76,47.52,47.72,47.99,48.44],[50.28,50.55,50.81,51.11,51.38,51.68,51.94,52.21],[54.33,54.68,55.12,56.07,56.35,56.57,57.42,57.66,57.97,58.62,58.92,59.16]],"2":[[3.83,4.11,4.35,4.58,5.36,5.6,5.83,6.11,6.39,6.68,6.94,7.27],[9.2,9.48,9.77,10.05,11.7,11.93,12.17,12.53,12.79,13.17,13.57,13.93,14.26,14.53,14.82,15.06,15.89,16.23,16.51,16.84],[18.39,18.59,18.86,19.18,20.0,20.27,20.63,20.82,21.91,22.24,22.56,22.81,23.05],[25.36,25.62,25.95,26.21,26.75,27.01,27.27,27.57],[29.31,29.56,29.99,30.24,30.57,31.07,31.33,31.58,31.93,32.37,33.65,33.9,34.27,34.53,35.28,35.53,35.84,36.33],[38.32,38.54,38.76,39.08,39.88,40.1,40.35,40.57,40.8,41.2],[42.65,42.9,43.15,43.58,43.99,45.16,45.43,45.65,46.0]]},"12":{"1":[[4.47,5.16,7.1,9.31,9.35,9.4,9.44,9.49,9.53,9.58],[10.58],[11.98,12.45,14.2,14.69,15.36,17.09,17.2,17.25,17.3,17.36,17.41],[18.58,19.12,21.11,21.19,21.27,21.35,21.52,21.6],[22.83,23.61,25.58,25.73,25.89,26.04,26.34,27.7,27.94,28.29,29.81,29.87,29.94,30.14,30.21,30.28,30.34,30.41],[30.97,33.51,33.54,33.58,33.61,33.64,33.67,33.71,35.02,35.27,35.56,35.96,36.26,36.6,37.52,37.82,38.18,38.42,38.88,40.12,40.33,40.48,40.72,40.92,41.08,41.27],[42.42,42.67,42.93,43.23,43.81,44.14,45.79,46.05],[47.03,47.7],[50.09,50.32,51.5,51.83,52.43,52.72,53.13],[54.67,54.98,56.33,56.73,57.06,57.42,57.74,58.82,59.13,60.11,60.38,61.56,61.68,61.81,61.93,62.06],[62.6,62.95,64.69,65.09,65.5]],"2":[[3.91,4.17,4.44,4.7,4.97,5.23,6.65,6.98,7.85],[10.66,10.89,11.11,11.46,11.68,11.91,12.8,13.13,13.78,14.01,14.29,14.54,14.77,14.99,15.37,15.59,15.9,16.12],[18.81,19.1,19.33,19.57,19.87,20.16,20.43,21.16,21.4,21.63,21.87,22.14,22.44],[24.52,24.76,25.03,25.38,25.7,26.22,27.79,28.03,28.44,28.67,29.01,29.42,31.2,31.52,31.8,32.09,32.66],[34.52,34.76,35.08,35.42,35.72,36.05,36.67,37.06,38.9,39.19,39.42,39.64,39.91,40.14,40.36,40.59],[43.02,43.23,43.43,43.64,43.85,44.05,44.57,44.78,45.02,45.36,47.4,47.6,47.92,48.11,48.34,48.62,48.89,49.09,49.36,49.56],[51.46,51.72,53.02,53.23,53.45,53.66,53.87,54.17,54.63,55.02,56.65,56.98,57.23,57.49]]}};const CTL=(location.pathname.match(/(?:lesson|shadow)(\d+)/)||[0,'10'])[1];
 let hlIv=null;
 function hlSet(k){[$('#capText'),document.querySelector('.sline.on')].forEach(c=>{if(!c)return;c.querySelectorAll('ruby').forEach((r,j)=>r.classList.toggle('hl',j===k))})}
 function hlStop(){clearInterval(hlIv);hlIv=null;hlSet(-1)}
@@ -2504,7 +2504,7 @@ const CNYTOPIC=(()=>{const say=t=>{try{speak(t)}catch(e){}};
        const G=$('#cnyDs');G.innerHTML='';DISH[cat].forEach(([id,n])=>{const b=el('button','cnydish',`<img src="${IMG}${id}.webp?v=5" alt="" loading="lazy"><span>${n}</span>`);b.type='button';b.setAttribute('aria-pressed',T.includes(id));
          b.onclick=()=>{say(n);const k=T.indexOf(id);if(k>=0)T.splice(k,1);else{if(T.length>=9){starToast('桌子满了！最多放 9 道菜，先拿走一道吧。');return}T.push(id)}upd()};G.appendChild(b)})}
      function upd(){table();list();if(T.length===9&&!done){done=true;ding();try{addStars(1)}catch(e){}}}
-     const DID='cnydinner_L'+((location.pathname.match(/lesson(\d+)/)||[0,'10'])[1]);
+     const DID='cnydinner_L'+((location.pathname.match(/(?:lesson|shadow)(\d+)/)||[0,'10'])[1]);
      const dst=()=>{const S=$('#cnyDSt');if(!S)return;const e=ESSAY.get(DID);S.innerHTML=e?`✅ 已经交给老师了（${ESSAY.fmt(e.t)}）。改了以后可以再交一次。${e.c?`<div class="esscm" style="margin-top:6px">👩‍🏫 老师的评语：${esc(e.c)}${e.cs?' <b>'+'⭐'.repeat(e.cs)+'</b>':''}</div>`:''}`:'选好 9 道菜，点「交给老师」，老师就能看到你设计的年夜饭。'};dst();setTimeout(dst,1500);
      $('#cnyDHand').onclick=async()=>{if(T.length<9){alert(`还差 ${9-T.length} 道菜，凑够 9 道再交给老师吧！`);return}const b=$('#cnyDHand');b.disabled=true;
        try{const r=await ESSAY.submit(DID,'我设计的年夜饭',$('#cnyMenu').innerText.trim(),{dishes:T.slice()});if(r){dst();starToast('📮 年夜饭交给老师了！')}}catch(e){alert('没有交上：连不上班级数据库。')}finally{b.disabled=false}};
@@ -2529,7 +2529,7 @@ const CNYTOPIC=(()=>{const say=t=>{try{speak(t)}catch(e){}};
      A.innerHTML=`<div class="cnybook">${Q.map(([q,f],i)=>`<label>${i+1}. ${q}</label><textarea rows="2" data-i="${i}" placeholder="${f}">${esc(D[i]||'')}</textarea>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="cnyHand">📮 交给老师</button><button class="btn" type="button" id="cnyPr">🖨️ 打印我的春节手册</button></div><div class="status" id="cnyHandSt" style="margin-top:6px"></div>
        <div class="cnysay">总结：春节不仅是一个传统节日，更是一个关于团圆、祝福、家庭和希望的节日。</div>`;
      A.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{D[t.dataset.i]=t.value;try{localStorage.setItem('cnyBook',JSON.stringify(D))}catch(e){}});
-     const BID='cnybook_L'+((location.pathname.match(/lesson(\d+)/)||[0,'10'])[1]);
+     const BID='cnybook_L'+((location.pathname.match(/(?:lesson|shadow)(\d+)/)||[0,'10'])[1]);
      const st=()=>{const S=$('#cnyHandSt');if(!S)return;const e=ESSAY.get(BID);S.innerHTML=e?`✅ 已经交给老师了（${ESSAY.fmt(e.t)}）。改了以后可以再交一次。${e.c?`<div class="esscm" style="margin-top:6px">👩‍🏫 老师的评语：${esc(e.c)}${e.cs?' <b>'+'⭐'.repeat(e.cs)+'</b>':''}</div>`:''}`:'写好以后点「交给老师」，老师就能看到并写评语。'};st();setTimeout(st,1500);
      $('#cnyHand').onclick=async()=>{const txt=Q.map(([q],i)=>`${i+1}. ${q}\n${(D[i]||'').trim()}`).join('\n\n');if(!Q.some((x,i)=>(D[i]||'').trim())){alert('先写一写，再交给老师。');return}
        const b=$('#cnyHand');b.disabled=true;try{const r=await ESSAY.submit(BID,'我的春节文化手册',txt);if(r){st();starToast('📮 春节手册交给老师了！')}}catch(e){alert('没有交上：连不上班级数据库。')}finally{b.disabled=false}};
@@ -4270,7 +4270,7 @@ $('#wrDoc').onclick=()=>{const W=wrCur();const html=`<html xmlns:o="urn:schemas-
 /* 看图写话：交给老师（存到班级数据库），自己能看到交过的作文和老师的评语；老师输入密码后看全班的作文、写评语 */
 const ESSAY=(()=>{const P='community/essays';let R=null,mine={},all=null,unsubAll=null,teacherOK=false;
   const db=()=>R?Promise.resolve(R):(typeof CM!=='undefined'?CM.db().then(r=>R=r):Promise.resolve(null));
-  const LN=(location.pathname.match(/lesson(\d+)/)||[0,'10'])[1];
+  const LN=(location.pathname.match(/(?:lesson|shadow)(\d+)/)||[0,'10'])[1];
   const me=()=>{const n=myName();return n&&typeof CM!=='undefined'?CM.key(n):''};
   const eid=()=>(WRSEL!==''?'t'+WRSEL+'_'+WRT[WRSEL].t:'L'+LN+'_'+TEXT).replace(/[.#$\[\]\/\s]/g,'_');
   const fmt=t=>{const d=new Date(t);return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -7077,7 +7077,7 @@ var CM=(()=>{
   let presOn='',lastAct=Date.now();
   const NOTPRAC=new Set(['']);
   function practicing(){const tab=(location.hash||'').replace('#','').split(/[?&]/)[0];return document.visibilityState==='visible'&&!NOTPRAC.has(tab)&&Date.now()-lastAct<180000}
-  const LNUM=(location.pathname.match(/lesson(\d+)/)||[0,'10'])[1];
+  const LNUM=(location.pathname.match(/(?:lesson|shadow)(\d+)/)||[0,'10'])[1];
   function presVal(){const tab=(location.hash||'').replace('#','').split(/[?&]/)[0];const b=document.querySelector(`[data-tab="${tab}"]`);
     return{l:LNUM,p:(b?b.textContent:tab).replace(/\s+/g,' ').trim().slice(0,20),t:Date.now(),v:2}}
   let presLastVal='';
@@ -8336,4 +8336,57 @@ function nav(){if(document.querySelector('.shsolonav'))return;var h=document.que
 if(document.readyState!=='loading')nav();else document.addEventListener('DOMContentLoaded',nav);setTimeout(nav,800);
 /* 整篇只有一个人说（比如日记）就不写说话人 */function tags(){var L=document.querySelectorAll('#shList .sh .t .tag'),u={};L.forEach(function(t){u[t.textContent]=1});var one=Object.keys(u).length<=1;L.forEach(function(t){t.style.display=one?'none':''})}
 function watch(){var l=document.getElementById('shList');if(!l)return setTimeout(watch,300);tags();new MutationObserver(tags).observe(l,{childList:true})}watch()})();
-</script></body></html>
+</script><script id="shScore">
+/* 影子跟读评分（免费版，试用）：
+   Match Text 文字吻合 · Pronunciation 发音 · Tone 声调 —— 用浏览器的中文语音识别结果和课文逐字比；
+   Thought Group 意群停顿 —— 分析自己的录音里哪里停了、停多久，和课文的标点比；
+   Overall —— 以上四项的平均。满分 5 分。这只是参考分。 */
+(function(){
+if(typeof shadowLine!=='function'||typeof ASR==='undefined')return;
+const PUN=/[，、。！？；：,.!?;:]/;
+let last=null;const sum0=ASR.summary;ASR.summary=function(res,heard){last={res,heard};return sum0.apply(this,arguments)};
+const orig=shadowLine;
+window.shadowLine=async function(i,run){last=null;const ok=await orig(i,run);try{if(ok&&recs[i])await score(i,last)}catch(e){console.warn('score',e)}return ok};
+const r1=x=>Math.max(0,Math.min(5,Math.round(x*10)/10));
+async function pauses(blob){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;const ac=new AC();
+  try{const buf=await ac.decodeAudioData(await blob.arrayBuffer());const d=buf.getChannelData(0),sr=buf.sampleRate,hop=Math.round(sr*.02),E=[];
+    for(let k=0;k+hop<=d.length;k+=hop){let s=0;for(let j=k;j<k+hop;j++)s+=d[j]*d[j];E.push(Math.sqrt(s/hop))}
+    const so=[...E].sort((a,b)=>a-b),hi=so[Math.floor(so.length*.95)]||0,lo=so[Math.floor(so.length*.2)]||0,th=Math.max(lo*2.5,hi*.12,.004);
+    const v=E.map(e=>e>th);let a=v.indexOf(true),b=v.lastIndexOf(true);if(a<0)return{speech:0,list:[]};
+    const list=[];let run=0;for(let k=a;k<=b;k++){if(!v[k])run++;else{if(run*.02>=.28)list.push({at:k-run,len:run*.02});run=0}}
+    /* 每个停顿发生在说话时间的几分之几（不算停顿本身） */
+    const tot=(b-a+1)-list.reduce((s,p)=>s+p.len/.02,0);let gone=0,prev=a;list.forEach(p=>{gone+=p.at-prev;p.frac=gone/tot;prev=p.at+p.len/.02});
+    return{speech:(b-a+1)*.02,list}}catch(e){return null}finally{try{ac.close()}catch(e){}}}
+function posMap(ct,n){if(ct.length!==n||n<2)return f=>Math.round(f*n);const du=[];for(let q=0;q<n;q++)du.push(q<n-1?Math.min(Math.max(ct[q+1]-ct[q],.08),.45):.3);
+  const tot=du.reduce((a,b)=>a+b,0),cum=[0];du.forEach(x=>cum.push(cum[cum.length-1]+x/tot));return f=>{let best=0;cum.forEach((c,k)=>{if(Math.abs(c-f)<Math.abs(cum[best]-f))best=k});return best}}
+window.__shTest={pauses,posMap};
+async function score(i,ar){const l=LINES[i],d=shEls[i],box=d.querySelector('.prres');if(!box)return;
+  const chars=[...l.t],hz=chars.filter(c=>isHan(c)),n=hz.length;
+  /* 每个汉字后面有没有标点（句中） */
+  const brk=[];let k=0;chars.forEach((c,ix)=>{if(isHan(c)){k++;return}if(PUN.test(c)&&k>0&&k<n&&!brk.includes(k))brk.push(k)});
+  let M=null,P=null,T=null;
+  if(ar&&ar.res&&ar.res.n){const mk=ar.res.marks,ok=mk.filter(x=>x&&x.st==='ok').length,tn=mk.filter(x=>x&&x.st==='tone').length,miss=mk.filter(x=>!x||x.st==='miss').length;
+    M=r1(5*(n-miss)/n);P=r1(5*(ok+tn*.5)/n);T=ok+tn?r1(5*ok/(ok+tn)):0}
+  const pa=await pauses(recs[i].blob);let G=null;const fb=[];
+  /* 用课本录音里每个字的开始时间，把「说到几分之几」换算成「说到第几个字」；课本录音里停得久的地方也算该停的地方 */
+  const ct=(typeof CT_ALL!=='undefined'&&((CT_ALL[CTL]||{})[TEXT]||[])[i])||[];const F=posMap(ct,n);
+  if(ct.length===n)for(let q=1;q<n;q++)if(ct[q]-ct[q-1]>.45&&!brk.includes(q))brk.push(q);
+  if(pa&&pa.speech>0){G=5;const at=pa.list.map(p=>({...p,pos:F(p.frac)}));
+    const bad=at.filter(p=>p.pos>0&&p.pos<n&&!brk.some(b=>Math.abs(b-p.pos)<=1));
+    bad.forEach(p=>{G-=.8;fb.push(`「${hz.slice(Math.max(0,p.pos-3),p.pos).join('')}」后面停了 ${p.len.toFixed(1)} 秒，这里是一个意群，不用停，连起来读。`)});
+    const miss=brk.filter(b=>!at.some(p=>Math.abs(p.pos-b)<=1));
+    if(miss.length&&n>=8){G-=Math.min(1,.4*miss.length);fb.push(`「${hz.slice(Math.max(0,miss[0]-3),miss[0]).join('')}」后面有标点，可以稍微停一下再往下读。`)}
+    const ref=(SEG[i][1]-SEG[i][0]),ratio=pa.speech/Math.max(.6,ref);
+    if(ratio>1.8){G-=.6;fb.push('读得比原音慢不少，熟了以后试着读得连贯一点。')}else if(ratio<.6){G-=.4;fb.push('读得太快了，跟着原音的速度来。')}
+    if(!fb.length)fb.push(brk.length?'停顿的位置很好，在标点处停、意群里连着读。':'整句连着读，很流畅！');
+    G=r1(Math.max(1,G))}
+  const parts=[M,P,T,G].filter(x=>x!=null),O=parts.length?r1(parts.reduce((a,b)=>a+b,0)/parts.length):null;
+  const cell=(name,cn,v)=>`<div class="scc"><div class="scv">${v==null?'—':v.toFixed(1)}</div><div class="scn">${name}<br><small>${cn}</small></div></div>`;
+  let card=box.querySelector('.shsc');if(!card){card=document.createElement('div');card.className='shsc';box.appendChild(card)}
+  card.innerHTML=`<div class="scgrid">${cell('Overall','总分',O)}${cell('Pronunciation','发音',P)}${cell('Tone','声调',T)}${cell('Match Text','文字吻合',M)}${cell('Thought Group','意群停顿',G)}</div>`+
+    `<div class="scfb"><b>Thought Group Feedback：</b>${fb.length?fb.map(esc).join(' '):'（这次没能分析录音的停顿）'}</div>`+
+    (M==null?`<div class="status">发音、声调、文字吻合要用 Chrome 或 Safari 的语音识别才能打分。</div>`:'')+`<div class="status" style="font-size:12px">满分 5 分 · 电脑自动评的参考分</div>`}
+const st=document.createElement('style');st.textContent='.shsc{margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:var(--surface)}.scgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}.scc{background:var(--surface-2,#F1F5F2);border-radius:10px;padding:6px 2px}.scc:first-child{background:#FFF3D6}.scv{font-size:24px;font-weight:800}.scn{font-size:12px;line-height:1.25;color:var(--muted,#556)}.scfb{margin-top:8px;font-size:15px}@media (max-width:520px){.scgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.scv{font-size:20px}}';document.head.appendChild(st);
+})();
+</script>
+</body></html>
