@@ -10,5 +10,18 @@ if a in s:
     b="$('#cnySt').onclick=()=>say(LAST[1].replace(/<[^>]+>/g,''))},"
     assert s.count(b)==1
     s=s.replace(b,"$('#cnySt').onclick=()=>say(LAST[1].replace(/<[^>]+>/g,''));try{cnyCal($('#cnyCal'))}catch(e){console.warn(e)}},")
+h=open('/home/claude/chinese/.tools/cnyhist.html',encoding='utf-8').read().replace('`','\\`').replace('\n','')
+s=re.sub(r"const CNYHIST=`.*?`;\n",'',s,flags=re.S)
+a2="  const ST=[\n   {n:'① 春节是什么'"
+assert s.count(a2)==1
+s=s.replace(a2,"  const CNYHIST=`"+h+"`;\n"+a2)
+if ",act:'story',ex:1}" not in s:
+    b2=",act:'story'}";assert s.count(b2)==1;s=s.replace(b2,",act:'story',ex:1}")
+    c2="(x.p.length?`<ol class=\"cnypts\">"
+    assert s.count(c2)==1,s.count(c2)
+    d2="</li>`).join('')}</ol>`:'')+"
+    assert s.count(d2)==1
+    s=s.replace(d2,d2+"(x.ex?CNYHIST:'')+")
+    s=s.replace("<h4 style=\"margin-top:16px\">🦁 年兽的故事</h4>","<h4 style=\"margin-top:16px\">🦁 年兽的故事（民间传说）</h4>")
 i=s.rfind('</body>');s=s[:i]+'<script id="cnyCalJs">\n'+js+'</script>\n'+s[i:]
 open(f,'w',encoding='utf-8').write(s);print('ok')
